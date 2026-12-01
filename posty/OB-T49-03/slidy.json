@@ -1,13 +1,48 @@
 {
   "tema": "Rodina",
   "slidy": [
-    {"nadpis": "„Děti pojišťovat nemá smysl, nevydělávají.“", "text": "Napůl pravda. Která polovina platí?"},
-    {"nadpis": "Kus pravdy", "text": "Dítě nevydělává. Pojištění, které nahrazuje výpadek výdělku, u něj smysl nedává."},
-    {"nadpis": "Jiná věc je vážný úraz", "text": "Nebo nemoc s trvalými následky. Tedy poškození zdraví, které zůstane i po léčení."},
-    {"nadpis": "Pak se mění celá rodina", "text": "Bydlení, práce rodičů i rozpočet. Na tohle se pojištění dítěte dívá."},
-    {"nadpis": "Pořadí, které obvykle dává smysl", "text": "Nejdřív chránit příjem rodičů, potom řešit děti."},
-    {"nadpis": "Máte smlouvu pro dítě?", "text": "Podívejte se, jestli kryje hlavně trvalé následky, nebo spíš drobná zranění."},
-    {"nadpis": "Chcete vědět, jestli vás vaše pojištění chrání před tím, čeho se bojíte?", "text": "Stačí krátký formulář. Ozvu se do 48 hodin."}
+    {
+      "nadpis": "„Děti pojišťovat nemá smysl, nevydělávají.“",
+      "text": "Napůl pravda. Která polovina platí?",
+      "foto_stred": [
+        0.4,
+        0.5
+      ]
+    },
+    {
+      "nadpis": "Kus pravdy",
+      "text": "Dítě nevydělává. Pojištění, které nahrazuje výpadek výdělku, u něj smysl nedává."
+    },
+    {
+      "nadpis": "Jiná věc je vážný úraz",
+      "text": "Nebo nemoc s trvalými následky. Tedy poškození zdraví, které zůstane i po léčení."
+    },
+    {
+      "nadpis": "Pak se mění celá rodina",
+      "text": "Bydlení, práce rodičů i rozpočet. Na tohle se pojištění dítěte dívá."
+    },
+    {
+      "nadpis": "Pořadí, které obvykle dává smysl",
+      "text": "Nejdřív chránit příjem rodičů, potom řešit děti."
+    },
+    {
+      "nadpis": "Máte smlouvu pro dítě?",
+      "text": "Podívejte se, jestli kryje hlavně trvalé následky, nebo spíš drobná zranění."
+    },
+    {
+      "nadpis": "Chcete vědět, jestli vás vaše pojištění chrání před tím, čeho se bojíte?",
+      "text": "Stačí krátký formulář. Ozvu se do 48 hodin."
+    }
   ],
-  "poznamka": "Obecná informace, ne doporučení pro vaši konkrétní situaci."
+  "poznamka": "Obecná informace, ne doporučení pro vaši konkrétní situaci.",
+  "foto": [
+    "foto-1.jpg",
+    "foto-2.jpg",
+    "foto-3.jpg"
+  ],
+  "fotky_zdroj": [
+    "foto-1.jpg: Unsplash photo-1552028650-a96d3db96bfd (https://images.unsplash.com/photo-1552028650-a96d3db96bfd), Unsplash License – zdarma i komerčně, stažení 1. 12. 2026",
+    "foto-2.jpg: Unsplash photo-1565340419825-cd1ac212cbce (https://images.unsplash.com/photo-1565340419825-cd1ac212cbce), Unsplash License – zdarma i komerčně, stažení 1. 12. 2026",
+    "foto-3.jpg: Unsplash photo-1508009219918-7d528f269841 (https://images.unsplash.com/photo-1508009219918-7d528f269841), Unsplash License – zdarma i komerčně, stažení 1. 12. 2026"
+  ]
 }

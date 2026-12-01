@@ -1,13 +1,23 @@
 """Layout A (Brand Kit, 16. 11. 2026): plná červená #B71C1C, horní proužek #7F0000,
 štítek tématu nahoře, text svisle na střed, dole monogram DD + jméno a „Přejeďte →“ / číslo slidu.
-Použití: python3 render_carousel.py slides.json out_dir
-slides.json: {"tema": "...", "slidy": [{"nadpis": "...", "text": "..."}, ...], "poznamka": "..."}
+
+Fotková varianta (1. 12. 2026, rozhodnutí obchodníka – jedna barva je moc jednoduchá):
+když slidy.json obsahuje "foto", pod textem je tematická fotka.
+  - slide 1 (háček): fotka nahoře vidět, odspodu tmavě červený přechod, text dole
+  - prostřední slidy: fotka ztmavená, červená svislá linka u nadpisu
+  - poslední slide (výzva): fotka pod červenou vrstvou 88 %
+"foto" = cesta k souboru (relativně k slidy.json) nebo seznam cest (střídají se po slidech).
+Volitelně u slidu "foto": konkrétní soubor jen pro ten slide.
+Zdroj a licence fotek zapisovat do "fotky_zdroj" (renderer je nepoužívá).
+
+Použití: python3 render_carousel.py slidy.json out_dir
 """
 import json
+import re
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 W, H = 1080, 1350
 RED, DARK = "#B71C1C", "#7F0000"
@@ -26,7 +36,6 @@ def font(path, size):
 
 def nbsp(text):
     """Česká typografie: jednopísmenné předložky a spojky a číslo + slovo nezůstanou na konci řádku."""
-    import re
     text = re.sub(r"(?<![\w])([aikosuvzAIKOSUVZ]) ", "\\1\u00a0", text)
     return re.sub(r"(\d) ", "\\1\u00a0", text)
 
@@ -59,12 +68,60 @@ def fit(draw, text, path, start, minsize, width, maxh, spacing=1.22):
     return fnt, wrap(draw, text, fnt, width), minsize * spacing
 
 
-def render(spec, out):
+def hex_rgb(h):
+    h = h.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def gradient(top_rgba, bottom_rgba, y0=0, y1=H):
+    """Svislý přechod mezi dvěma RGBA barvami v pásu y0–y1 (nad/pod pásem plné krajní barvy)."""
+    g = Image.new("RGBA", (1, H))
+    for y in range(H):
+        t = min(1, max(0, (y - y0) / max(1, y1 - y0)))
+        t = t * t * (3 - 2 * t)  # smoothstep
+        g.putpixel((0, y), tuple(int(a + (b - a) * t) for a, b in zip(top_rgba, bottom_rgba)))
+    return g.resize((W, H))
+
+
+def photo_bg(path, focus, kind):
+    im = Image.open(path).convert("RGB")
+    im = ImageOps.fit(im, (W, H), Image.LANCZOS, centering=focus)
+    if kind == "inner":
+        im = im.filter(ImageFilter.GaussianBlur(3))
+    im = im.convert("RGBA")
+    dr = hex_rgb(DARK)
+    if kind == "hook":
+        im = Image.alpha_composite(im, gradient((0, 0, 0, 110), (0, 0, 0, 0), 0, 260))
+        im = Image.alpha_composite(im, gradient(dr + (0,), dr + (235,), int(H * 0.30), int(H * 0.72)))
+    elif kind == "inner":
+        im = Image.alpha_composite(im, Image.new("RGBA", (W, H), (18, 6, 6, 185)))
+        im = Image.alpha_composite(im, gradient((0, 0, 0, 0), dr + (150,), int(H * 0.55), H))
+    else:  # cta
+        im = Image.alpha_composite(im, Image.new("RGBA", (W, H), hex_rgb(RED) + (225,)))
+    return im.convert("RGB")
+
+
+def slide_photo(spec, base, i, s):
+    if s.get("foto"):
+        p = s["foto"]
+    else:
+        f = spec["foto"]
+        p = f[(i - 1) % len(f)] if isinstance(f, list) else f
+    return (base / p).resolve()
+
+
+def render(spec, out, base=Path(".")):
     out.mkdir(parents=True, exist_ok=True)
     n = len(spec["slidy"])
+    photo = bool(spec.get("foto"))
+    focus = tuple(spec.get("foto_stred", [0.5, 0.5]))
     paths = []
     for i, s in enumerate(spec["slidy"], 1):
-        im = Image.new("RGB", (W, H), RED)
+        kind = "hook" if i == 1 else ("cta" if i == n else "inner")
+        if photo:
+            im = photo_bg(slide_photo(spec, base, i, s), tuple(s.get("foto_stred", focus)), kind)
+        else:
+            im = Image.new("RGB", (W, H), RED)
         d = ImageDraw.Draw(im)
         d.rectangle([0, 0, W, 18], fill=DARK)
 
@@ -72,16 +129,23 @@ def render(spec, out):
         tf = font(SB, 30)
         label = spec["tema"].upper()
         tw = d.textlength(label, font=tf)
-        d.rounded_rectangle([M, 80, M + tw + 44, 80 + 58], radius=29, outline=WHITE, width=3)
+        if photo and kind != "cta":
+            d.rounded_rectangle([M, 80, M + tw + 44, 80 + 58], radius=29, fill=RED)
+        else:
+            d.rounded_rectangle([M, 80, M + tw + 44, 80 + 58], radius=29, outline=WHITE, width=3)
         d.text((M + 22, 80 + 29), label, font=tf, fill=WHITE, anchor="lm")
 
-        # obsah svisle na střed
+        # obsah: u fotky na háčku dole, jinak svisle na střed
         top, bottom = 200, H - 230
+        if photo and kind == "hook":
+            top = int(H * 0.46)
         area = bottom - top
         blocks = []
         if s.get("nadpis"):
             start = 84 if i == 1 else 66
-            hf, hl, hlh = fit(d, s["nadpis"], XB, start, 44, W - 2 * M, area * (0.9 if not s.get("text") else 0.5))
+            if photo and kind == "hook":
+                start = 76
+            hf, hl, hlh = fit(d, s["nadpis"], XB, start, 44, W - 2 * M, area * (0.9 if not s.get("text") else 0.6))
             blocks.append((hf, hl, hlh))
         if s.get("text"):
             used = sum(len(b[1]) * b[2] for b in blocks)
@@ -89,17 +153,20 @@ def render(spec, out):
             blocks.append((bf, bl, blh))
         gap = 40
         total = sum(len(b[1]) * b[2] for b in blocks) + gap * (len(blocks) - 1)
-        y = top + (area - total) / 2
+        y = (bottom - total) if (photo and kind == "hook") else top + (area - total) / 2
+        y0 = y
         for bi, (f_, lines, lh) in enumerate(blocks):
             for ln in lines:
                 d.text((M, y), ln, font=f_, fill=WHITE)
                 y += lh
             if bi == 0 and len(blocks) > 1:
-                # poloprůhledné bílé podtržení pod nadpisem
-                ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-                ImageDraw.Draw(ov).rectangle([M, y + 8, M + 160, y + 16], fill=(255, 255, 255, 120))
-                im.paste(Image.alpha_composite(im.convert("RGBA"), ov).convert("RGB"))
-                d = ImageDraw.Draw(im)
+                if photo and kind == "inner":
+                    d.rectangle([M - 36, y0 + 6, M - 26, y - 10], fill="#D50000")
+                else:
+                    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+                    ImageDraw.Draw(ov).rectangle([M, y + 8, M + 160, y + 16], fill=(255, 255, 255, 120))
+                    im = Image.alpha_composite(im.convert("RGBA"), ov).convert("RGB")
+                    d = ImageDraw.Draw(im)
             y += gap
 
         # patička
@@ -110,9 +177,7 @@ def render(spec, out):
         d.ellipse([M, cy - r, M + 2 * r, cy + r], outline=WHITE, width=3)
         d.text((M + r, cy), "DD", font=font(BD, 30), fill=WHITE, anchor="mm")
         d.text((M + 2 * r + 22, cy), "Dominik Dyntar", font=font(SB, 32), fill=WHITE, anchor="lm")
-        right = "Přejeďte →" if i < n else f"{i}/{n}"
-        if i < n:
-            right = f"{i}/{n}  ·  Přejeďte →"
+        right = f"{i}/{n}  ·  Přejeďte →" if i < n else f"{i}/{n}"
         d.text((W - M, cy), right, font=font(MD, 28), fill=WHITE, anchor="rm")
 
         p = out / f"{i:02d}.png"
@@ -122,6 +187,7 @@ def render(spec, out):
 
 
 if __name__ == "__main__":
-    spec = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-    for p in render(spec, Path(sys.argv[2])):
+    src = Path(sys.argv[1])
+    spec = json.loads(src.read_text(encoding="utf-8"))
+    for p in render(spec, Path(sys.argv[2]), src.parent):
         print(p)
