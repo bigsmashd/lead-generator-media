@@ -1,12 +1,43 @@
 {
   "tema": "Bydlení",
   "slidy": [
-    {"nadpis": "Z vaší pračky vyteklo do bytu pod vámi. Kdo zaplatí sousedův strop a kdo vaše věci?"},
-    {"nadpis": "Vaše věci", "text": "Nábytek a elektroniku ve vašem bytě kryje pojištění domácnosti. Pokud ho máte a únik vody v něm není vyloučený."},
-    {"nadpis": "Sousedův strop", "text": "Zdi a strop souseda obvykle kryje pojištění jeho domu nebo bytu. Jeho pojišťovna pak může chtít peníze po vás."},
-    {"nadpis": "Pojištění odpovědnosti", "text": "Platí škody, které způsobíte jiným. Často je to jen připojištění k domácnosti a ne každý ho má."},
-    {"nadpis": "Co najít ve smlouvě", "text": "Máte odpovědnost v běžném životě?\nJaký má limit, tedy nejvyšší částku, kterou pojišťovna zaplatí?\nPlatí i v nájemním bytě?"},
-    {"nadpis": "Chcete vědět, jestli vás vaše pojištění chrání před tím, čeho se bojíte?", "text": "Stačí krátký formulář. Ozvu se do 48 hodin."}
+    {
+      "nadpis": "Z vaší pračky vyteklo do bytu pod vámi. Kdo zaplatí sousedův strop a kdo vaše věci?",
+      "foto_stred": [
+        0.4,
+        0.5
+      ]
+    },
+    {
+      "nadpis": "Vaše věci",
+      "text": "Nábytek a elektroniku ve vašem bytě kryje pojištění domácnosti. Pokud ho máte a únik vody v něm není vyloučený."
+    },
+    {
+      "nadpis": "Sousedův strop",
+      "text": "Zdi a strop souseda obvykle kryje pojištění jeho domu nebo bytu. Jeho pojišťovna pak může chtít peníze po vás."
+    },
+    {
+      "nadpis": "Pojištění odpovědnosti",
+      "text": "Platí škody, které způsobíte jiným. Často je to jen připojištění k domácnosti a ne každý ho má."
+    },
+    {
+      "nadpis": "Co najít ve smlouvě",
+      "text": "Máte odpovědnost v běžném životě?\nJaký má limit, tedy nejvyšší částku, kterou pojišťovna zaplatí?\nPlatí i v nájemním bytě?"
+    },
+    {
+      "nadpis": "Chcete vědět, jestli vás vaše pojištění chrání před tím, čeho se bojíte?",
+      "text": "Stačí krátký formulář. Ozvu se do 48 hodin."
+    }
   ],
-  "poznamka": "Obecná informace, ne doporučení pro vaši konkrétní situaci."
+  "poznamka": "Obecná informace, ne doporučení pro vaši konkrétní situaci.",
+  "foto": [
+    "foto-1.jpg",
+    "foto-2.jpg",
+    "foto-3.jpg"
+  ],
+  "fotky_zdroj": [
+    "foto-1.jpg: Unsplash photo-1758279745240-b75977c88fa8 (https://images.unsplash.com/photo-1758279745240-b75977c88fa8), Unsplash License – zdarma i komerčně, stažení 3. 12. 2026",
+    "foto-2.jpg: Unsplash photo-1438449805896-28a666819a20 (https://images.unsplash.com/photo-1438449805896-28a666819a20), Unsplash License – zdarma i komerčně, stažení 3. 12. 2026",
+    "foto-3.jpg: Unsplash photo-1722764375817-4f9ca20aefc1 (https://images.unsplash.com/photo-1722764375817-4f9ca20aefc1), Unsplash License – zdarma i komerčně, stažení 3. 12. 2026"
+  ]
 }
