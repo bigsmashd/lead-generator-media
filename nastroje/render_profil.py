@@ -5,7 +5,7 @@ Banner 1640 × 720 (poměr 820 × 360): počítač zobrazí ~820 × 312 (ořízn
 mobil ~640 × 360 (ořízne strany). Bezpečná zóna = střed 1280 × 624. Vlevo dole překrývá
 profilovka (na počítači) – tam nic důležitého.
 
-Použití: python3 render_profil.py out_dir
+Použití: python3 render_profil.py out_dir [A B C]  (varianty textu banneru)
 """
 import sys
 from pathlib import Path
@@ -26,37 +26,33 @@ def profil(out):
     S = 1080 * 2  # supersampling kvůli hladkému kruhu
     im = Image.new("RGB", (S, S), RED)
     d = ImageDraw.Draw(im)
-    c, r, w = S // 2, int(S * 0.36), int(S * 0.022)
+    c, r, w = S // 2, int(S * 0.44), int(S * 0.024)
     d.ellipse([c - r, c - r, c + r, c + r], outline=WHITE, width=w)
-    d.text((c, c + int(S * 0.012)), "DD", font=font(XB, int(S * 0.30)), fill=WHITE, anchor="mm")
+    d.text((c, c + int(S * 0.012)), "DD", font=font(XB, int(S * 0.36)), fill=WHITE, anchor="mm")
     im.resize((1080, 1080), Image.LANCZOS).save(out / "profil_DD_1080.png", optimize=True)
 
 
-def banner(out):
+VARIANTY = {
+    "A": ("Chrání vás vaše pojištění před tím, čeho se\u00a0bojíte?", "Dominik Dyntar · kontrola pojištění"),
+    "B": ("Víte, co vaše pojištění opravdu kryje?", "Kontrola pojištění · Hradecko a\u00a0Pardubicko"),
+    "C": ("Pojištění, kterému rozumíte.", "Dominik Dyntar · kontrola pojištění"),
+}
+
+
+def banner(out, key="A"):
     W, H = 1640, 720
-    im = Image.new("RGB", (W, H), RED)
+    headline, sub = VARIANTY[key]
+    im = Image.new("RGBA", (W, H), RED)
+    od = ImageDraw.Draw(im)
+    cx, cy, r = W - 40, H // 2 + 70, 300  # oblouk monogramu vpravo, mimo text
+    od.ellipse([cx - r, cy - r, cx + r, cy + r], outline=DARK, width=22)
     d = ImageDraw.Draw(im)
-    # bezpečná zóna
-    zx0, zx1 = (W - 1280) // 2, (W + 1280) // 2
-    zy0, zy1 = (H - 624) // 2, (H + 624) // 2
-
-    # oblouk monogramu vpravo jako jemná textura (mimo text)
-    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    od = ImageDraw.Draw(ov)
-    cx, cy, r = W - 40, H // 2 + 70, 300  # jen oblouk kruhu z monogramu, mimo text
-    od.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(127, 0, 0, 255), width=22)
-    im = Image.alpha_composite(im.convert("RGBA"), ov).convert("RGB")
-    d = ImageDraw.Draw(im)
-
-    x = zx0 + 230  # odsazeno od místa, kde na počítači leží profilovka
-    maxw = 820
-    claim = f"Pomůžu vám zjistit, jestli vás vaše pojištění chrání před tím, čeho se{NB}opravdu bojíte."
-    # zalomení
-    size = 60
+    x, maxw = (W - 1280) // 2 + 230, 820
+    size = 84
     while True:
         fnt = font(XB, size)
-        words, lines, cur = claim.split(" "), [], ""
-        for wd in words:
+        lines, cur = [], ""
+        for wd in headline.split(" "):
             t = (cur + " " + wd).strip()
             if d.textlength(t, font=fnt) <= maxw:
                 cur = t
@@ -64,31 +60,27 @@ def banner(out):
                 lines.append(cur)
                 cur = wd
         lines.append(cur)
-        if len(lines) <= 3 or size <= 44:
+        if len(lines) <= 2 or size <= 56:
             break
         size -= 2
-    lh = size * 1.2
-    sub1 = f"Kontrola pojištění pro domácnosti a{NB}podnikatele"
-    sub2 = f"Osobně Královéhradecký a{NB}Pardubický kraj · online celá ČR"
-    total = len(lines) * lh + 36 + 46 + 12 + 40
-    y = (zy0 + zy1) / 2 - total / 2 - 20
+    lh = size * 1.18
+    total = len(lines) * lh + 40 + 44
+    y = H / 2 - total / 2 - 10
     for ln in lines:
         d.text((x, y), ln, font=fnt, fill=WHITE)
         y += lh
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(ov).rectangle([x, y + 10, x + 160, y + 18], fill=(255, 255, 255, 120))
-    im = Image.alpha_composite(im.convert("RGBA"), ov).convert("RGB")
+    ImageDraw.Draw(ov).rectangle([x, y + 24, x + 160, y + 32], fill=(255, 255, 255, 120))
+    im = Image.alpha_composite(im, ov)
     d = ImageDraw.Draw(im)
-    y += 44
-    d.text((x, y), sub1, font=font(SB, 36), fill=WHITE)
-    y += 54
-    d.text((x, y), sub2, font=font(MD, 28), fill=(255, 220, 220))
+    d.text((x, y + 60), sub, font=font(SB, 38), fill=WHITE)
     d.rectangle([0, 0, W, 14], fill=DARK)
-    im.save(out / "fb_banner_1640x720.png", optimize=True)
+    im.convert("RGB").save(out / f"fb_banner_{key}_1640x720.png", optimize=True)
 
 
 if __name__ == "__main__":
     o = Path(sys.argv[1])
     o.mkdir(parents=True, exist_ok=True)
     profil(o)
-    banner(o)
+    for k in (sys.argv[2:] or VARIANTY):
+        banner(o, k)
