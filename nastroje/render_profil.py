@@ -33,9 +33,7 @@ def profil(out):
 
 
 VARIANTY = {
-    "A": ("Chrání vás vaše pojištění před tím, čeho se\u00a0bojíte?", "Dominik Dyntar · kontrola pojištění"),
-    "B": ("Víte, co vaše pojištění opravdu kryje?", "Kontrola pojištění · Hradecko a\u00a0Pardubicko"),
-    "C": ("Pojištění, kterému rozumíte.", "Dominik Dyntar · kontrola pojištění"),
+    "A": ("Chrání vás vaše pojištění před tím, čeho se\u00a0bojíte?", "Dominik Dyntar · Hradecko a\u00a0Pardubicko"),
 }
 
 
@@ -75,7 +73,7 @@ def banner(out, key="A"):
     d = ImageDraw.Draw(im)
     d.text((x, y + 60), sub, font=font(SB, 38), fill=WHITE)
     d.rectangle([0, 0, W, 14], fill=DARK)
-    im.convert("RGB").save(out / f"fb_banner_{key}_1640x720.png", optimize=True)
+    im.convert("RGB").save(out / "fb_banner_1640x720.png", optimize=True)
 
 
 if __name__ == "__main__":
