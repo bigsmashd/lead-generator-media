@@ -62,16 +62,16 @@ def banner(out, key="A"):
             break
         size -= 2
     lh = size * 1.18
-    total = len(lines) * lh + 40 + 44
+    total = len(lines) * lh + 84 + 32
     y = H / 2 - total / 2 - 10
     for ln in lines:
         d.text((x, y), ln, font=fnt, fill=WHITE)
         y += lh
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(ov).rectangle([x, y + 24, x + 160, y + 32], fill=(255, 255, 255, 120))
+    ImageDraw.Draw(ov).rectangle([x, y + 38, x + 160, y + 46], fill=(255, 255, 255, 120))
     im = Image.alpha_composite(im, ov)
     d = ImageDraw.Draw(im)
-    d.text((x, y + 60), sub, font=font(SB, 38), fill=WHITE)
+    d.text((x, y + 84), sub, font=font(SB, 32), fill=WHITE)
     d.rectangle([0, 0, W, 14], fill=DARK)
     im.convert("RGB").save(out / "fb_banner_1640x720.png", optimize=True)
 
