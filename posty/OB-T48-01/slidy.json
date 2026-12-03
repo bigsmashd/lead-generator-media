@@ -5,9 +5,14 @@
       "nadpis": "Z vaší pračky vyteklo do bytu pod vámi. Kdo zaplatí sousedův strop a kdo vaše věci?",
       "foto_stred": [
         0.5,
-        0.0
+        0.55
       ],
-      "foto": "foto-hook.jpg"
+      "foto": "foto-hook.jpg",
+      "foto_zoom": 1.2,
+      "prechod": [
+        0.4,
+        0.76
+      ]
     },
     {
       "nadpis": "Vaše věci",
@@ -37,7 +42,7 @@
     "foto-3.jpg"
   ],
   "fotky_zdroj": [
-    "foto-hook.jpg: Canva AI (generovaný obrázek, design DAHcrGuJiXg), export 3. 12. 2026 – jen háček; foto-1 dál na slidu 4",
+    "foto-hook.jpg: Canva AI (generovaný obrázek, médium MAHcrImfAkY, design DAHcrBAG20w), export 3. 12. 2026 – jen háček; foto-1 dál na slidu 4",
     "foto-1.jpg: Unsplash photo-1758279745240-b75977c88fa8 (https://images.unsplash.com/photo-1758279745240-b75977c88fa8), Unsplash License – zdarma i komerčně, stažení 3. 12. 2026",
     "foto-2.jpg: Unsplash photo-1438449805896-28a666819a20 (https://images.unsplash.com/photo-1438449805896-28a666819a20), Unsplash License – zdarma i komerčně, stažení 3. 12. 2026",
     "foto-3.jpg: Unsplash photo-1722764375817-4f9ca20aefc1 (https://images.unsplash.com/photo-1722764375817-4f9ca20aefc1), Unsplash License – zdarma i komerčně, stažení 3. 12. 2026"

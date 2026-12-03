@@ -83,16 +83,21 @@ def gradient(top_rgba, bottom_rgba, y0=0, y1=H):
     return g.resize((W, H))
 
 
-def photo_bg(path, focus, kind):
+def photo_bg(path, focus, kind, zoom=1.0, prechod=(0.30, 0.72)):
     im = Image.open(path).convert("RGB")
-    im = ImageOps.fit(im, (W, H), Image.LANCZOS, centering=focus)
+    if zoom > 1:
+        im = ImageOps.fit(im, (int(W * zoom), int(H * zoom)), Image.LANCZOS, centering=focus)
+        x, y = int((im.width - W) * focus[0]), int((im.height - H) * focus[1])
+        im = im.crop((x, y, x + W, y + H))
+    else:
+        im = ImageOps.fit(im, (W, H), Image.LANCZOS, centering=focus)
     if kind == "inner":
         im = im.filter(ImageFilter.GaussianBlur(3))
     im = im.convert("RGBA")
     dr = hex_rgb(DARK)
     if kind == "hook":
         im = Image.alpha_composite(im, gradient((0, 0, 0, 110), (0, 0, 0, 0), 0, 260))
-        im = Image.alpha_composite(im, gradient(dr + (0,), dr + (235,), int(H * 0.30), int(H * 0.72)))
+        im = Image.alpha_composite(im, gradient(dr + (0,), dr + (235,), int(H * prechod[0]), int(H * prechod[1])))
     elif kind == "inner":
         im = Image.alpha_composite(im, Image.new("RGBA", (W, H), (18, 6, 6, 185)))
         im = Image.alpha_composite(im, gradient((0, 0, 0, 0), dr + (150,), int(H * 0.55), H))
@@ -119,7 +124,8 @@ def render(spec, out, base=Path(".")):
     for i, s in enumerate(spec["slidy"], 1):
         kind = "hook" if i == 1 else ("cta" if i == n else "inner")
         if photo:
-            im = photo_bg(slide_photo(spec, base, i, s), tuple(s.get("foto_stred", focus)), kind)
+            im = photo_bg(slide_photo(spec, base, i, s), tuple(s.get("foto_stred", focus)), kind,
+                          s.get("foto_zoom", 1.0), tuple(s.get("prechod", (0.30, 0.72))))
         else:
             im = Image.new("RGB", (W, H), RED)
         d = ImageDraw.Draw(im)
