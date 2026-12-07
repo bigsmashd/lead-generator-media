@@ -1,0 +1,48 @@
+{
+  "tema": "Modelová situace",
+  "slidy": [
+    {
+      "nadpis": "Nářadí přes noc v dodávce: kryje ho vaše smlouva, nebo jen to v dílně?",
+      "foto": "foto-hook.jpg",
+      "foto_stred": [
+        0.45,
+        0.5
+      ]
+    },
+    {
+      "nadpis": "Tomáš, 38, instalatér",
+      "text": "Postava je smyšlená. Nářadí nechává přes noc v dodávce před domem. Ráno je zámek vypáčený a kufry prázdné."
+    },
+    {
+      "nadpis": "Místo pojištění",
+      "text": "Pojištění majetku platí na místě, které uvádí smlouva. Často je to dílna nebo provozovna, ne auto na ulici."
+    },
+    {
+      "nadpis": "Zabezpečení",
+      "text": "Podmínky můžou určovat, jak má být věc zabezpečená. Třeba zamčená v uzavřeném voze, nebo přes noc vůbec ne v autě."
+    },
+    {
+      "nadpis": "A co pojištění auta?",
+      "text": "Obvykle řeší hlavně auto samotné. Pracovní vybavení uvnitř kryje jen tehdy, když to smlouva výslovně uvádí."
+    },
+    {
+      "nadpis": "Co si ověřit",
+      "text": "Kde přesně je vaše vybavení pojištěné, jak musí být zabezpečené a jestli smlouva kryje krádež z auta."
+    },
+    {
+      "nadpis": "Projdu s vámi smlouvy a řeknu vám, co kryjí a co ne.",
+      "text": "Stačí krátký formulář. Ozvu se do 48 hodin."
+    }
+  ],
+  "poznamka": "Obecná informace, ne doporučení pro vaši konkrétní situaci.",
+  "foto": [
+    "foto-hook.jpg",
+    "foto-2.jpg",
+    "foto-3.jpg"
+  ],
+  "fotky_zdroj": [
+    "foto-hook.jpg: Unsplash photo-1730223322781-af3362d250f9 (https://images.unsplash.com/photo-1730223322781-af3362d250f9), Unsplash License – zdarma i komerčně, stažení 7. 12. 2026; SPZ zakryta",
+    "foto-2.jpg: Unsplash photo-1637640125496-31852f042a60 (https://images.unsplash.com/photo-1637640125496-31852f042a60), Unsplash License – zdarma i komerčně, stažení 7. 12. 2026",
+    "foto-3.jpg: Unsplash photo-1585569695919-db237e7cc455 (https://images.unsplash.com/photo-1585569695919-db237e7cc455), Unsplash License – zdarma i komerčně, stažení 7. 12. 2026"
+  ]
+}
