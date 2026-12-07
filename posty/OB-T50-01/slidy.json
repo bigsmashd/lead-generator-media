@@ -1,0 +1,40 @@
+{
+  "tema": "Rodina",
+  "slidy": [
+    {
+      "nadpis": "Co ve vaší rodině přestane fungovat, když jeden příjem na pár měsíců vypadne?",
+      "foto_stred": [0.5, 0.4]
+    },
+    {
+      "nadpis": "Nemocenská nahradí jen část příjmu",
+      "text": "Výdaje rodiny přitom zůstanou: bydlení, jídlo, školka, auto."
+    },
+    {
+      "nadpis": "Pojištění pracovní neschopnosti",
+      "text": "Vyplácí vám peníze za dny, kdy kvůli nemoci nebo úrazu nemůžete pracovat. Od kdy a jak dlouho, určuje smlouva."
+    },
+    {
+      "nadpis": "Co hledat ve smlouvě",
+      "text": "Od kolikátého dne se platí, jak dlouho nejdéle a co je výluka. Výluka je případ, který smlouva výslovně nekryje."
+    },
+    {
+      "nadpis": "Když nemoc trvá dlouho",
+      "text": "Může skončit invaliditou. Ta má podle zákona tři stupně podle toho, o kolik klesla schopnost pracovat. Kryje vaše smlouva i ji?"
+    },
+    {
+      "nadpis": "Sedněte si k tomu s partnerem",
+      "text": "Čí příjem drží rodinu nad vodou a co by se stalo, kdyby na pár měsíců vypadl?"
+    },
+    {
+      "nadpis": "Pomůžu vám zjistit, jestli vás vaše pojištění chrání před tím, čeho se opravdu bojíte.",
+      "text": "Stačí krátký formulář. Ozvu se do 48 hodin."
+    }
+  ],
+  "poznamka": "Obecná informace, ne doporučení pro vaši konkrétní situaci.",
+  "foto": ["foto-1.jpg", "foto-2.jpg", "foto-3.jpg"],
+  "fotky_zdroj": [
+    "foto-1.jpg: Unsplash photo-1693850226725-d6805514c6de (https://images.unsplash.com/photo-1693850226725-d6805514c6de), Unsplash License – zdarma i komerčně, stažení 7. 12. 2026",
+    "foto-2.jpg: Unsplash photo-1709422889872-49b1d6aa77b5 (https://images.unsplash.com/photo-1709422889872-49b1d6aa77b5), Unsplash License – zdarma i komerčně, stažení 7. 12. 2026",
+    "foto-3.jpg: Unsplash photo-1512311734173-51a49c854e78 (https://images.unsplash.com/photo-1512311734173-51a49c854e78), Unsplash License – zdarma i komerčně, stažení 7. 12. 2026"
+  ]
+}
