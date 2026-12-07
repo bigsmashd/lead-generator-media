@@ -3,7 +3,16 @@
   "slidy": [
     {
       "nadpis": "Co ve vaší rodině přestane fungovat, když jeden příjem na pár měsíců vypadne?",
-      "foto_stred": [0.5, 0.4]
+      "foto": "foto-hook.jpg",
+      "foto_stred": [
+        0.5,
+        1.0
+      ],
+      "foto_zoom": 1.15,
+      "prechod": [
+        0.48,
+        0.8
+      ]
     },
     {
       "nadpis": "Nemocenská nahradí jen část příjmu",
@@ -31,9 +40,13 @@
     }
   ],
   "poznamka": "Obecná informace, ne doporučení pro vaši konkrétní situaci.",
-  "foto": ["foto-1.jpg", "foto-2.jpg", "foto-3.jpg"],
+  "foto": [
+    "foto-hook.jpg",
+    "foto-2.jpg",
+    "foto-3.jpg"
+  ],
   "fotky_zdroj": [
-    "foto-1.jpg: Unsplash photo-1693850226725-d6805514c6de (https://images.unsplash.com/photo-1693850226725-d6805514c6de), Unsplash License – zdarma i komerčně, stažení 7. 12. 2026",
+    "foto-hook.jpg: Unsplash photo-1567934124115-2eca8953796b (https://images.unsplash.com/photo-1567934124115-2eca8953796b), Unsplash License – zdarma i komerčně, stažení 7. 12. 2026",
     "foto-2.jpg: Unsplash photo-1709422889872-49b1d6aa77b5 (https://images.unsplash.com/photo-1709422889872-49b1d6aa77b5), Unsplash License – zdarma i komerčně, stažení 7. 12. 2026",
     "foto-3.jpg: Unsplash photo-1512311734173-51a49c854e78 (https://images.unsplash.com/photo-1512311734173-51a49c854e78), Unsplash License – zdarma i komerčně, stažení 7. 12. 2026"
   ]
