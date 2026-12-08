@@ -1,5 +1,5 @@
 """Layout A (Brand Kit, 16. 11. 2026): plná červená #B71C1C, horní proužek #7F0000,
-štítek tématu nahoře, text svisle na střed, dole monogram DD + jméno a „Přejeďte →“ / číslo slidu.
+štítek tématu nahoře, text svisle na střed, dole malý vodoznak DD + jméno a „Přejeďte →“ / číslo slidu.
 
 Fotková varianta (1. 12. 2026, rozhodnutí obchodníka – jedna barva je moc jednoduchá):
 když slidy.json obsahuje "foto", pod textem je tematická fotka.
@@ -158,7 +158,10 @@ def render(spec, out, base=Path(".")):
             bf, bl, blh = fit(d, s["text"], MD, 46, 32, W - 2 * M, area - used - 40)
             blocks.append((bf, bl, blh))
         gap = 40
-        total = sum(len(b[1]) * b[2] for b in blocks) + gap * (len(blocks) - 1)
+        # oddělovací čára pod nadpisem potřebuje vzduch nad i pod sebou (8. 12. 2026, přání obchodníka)
+        divider = len(blocks) > 1 and not (photo and kind == "inner")
+        gap0 = 84 if divider else gap
+        total = sum(len(b[1]) * b[2] for b in blocks) + (gap0 if len(blocks) > 1 else 0)
         y = (bottom - total) if (photo and kind == "hook") else top + (area - total) / 2
         y0 = y
         for bi, (f_, lines, lh) in enumerate(blocks):
@@ -170,21 +173,27 @@ def render(spec, out, base=Path(".")):
                     d.rectangle([M - 36, y0 + 6, M - 26, y - 10], fill="#D50000")
                 else:
                     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-                    ImageDraw.Draw(ov).rectangle([M, y + 8, M + 160, y + 16], fill=(255, 255, 255, 120))
+                    ImageDraw.Draw(ov).rectangle([M, y + 34, M + 160, y + 42], fill=(255, 255, 255, 120))
                     im = Image.alpha_composite(im.convert("RGBA"), ov).convert("RGB")
                     d = ImageDraw.Draw(im)
-            y += gap
+            y += gap0 if bi == 0 else gap
 
         # patička
         if spec.get("poznamka") and i == n:
             pf = font(MD, 26)
             d.text((M, H - 200), spec["poznamka"], font=pf, fill=(255, 220, 220))
-        cy, r = H - 110, 38
-        d.ellipse([M, cy - r, M + 2 * r, cy + r], outline=WHITE, width=3)
-        d.text((M + r, cy), "DD", font=font(BD, 30), fill=WHITE, anchor="mm")
-        d.text((M + 2 * r + 22, cy), "Dominik Dyntar", font=font(SB, 32), fill=WHITE, anchor="lm")
+        # podpis jen jako malý vodoznak (8. 12. 2026, přání obchodníka)
+        cy, r = H - 90, 17
+        wm = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        wd = ImageDraw.Draw(wm)
+        wc = (255, 255, 255, 170)
+        wd.ellipse([M, cy - r, M + 2 * r, cy + r], outline=wc, width=2)
+        wd.text((M + r, cy), "DD", font=font(BD, 14), fill=wc, anchor="mm")
+        wd.text((M + 2 * r + 12, cy), "Dominik Dyntar", font=font(SB, 20), fill=wc, anchor="lm")
+        im = Image.alpha_composite(im.convert("RGBA"), wm).convert("RGB")
+        d = ImageDraw.Draw(im)
         right = f"{i}/{n}  ·  Přejeďte →" if i < n else f"{i}/{n}"
-        d.text((W - M, cy), right, font=font(MD, 28), fill=WHITE, anchor="rm")
+        d.text((W - M, cy), right, font=font(MD, 26), fill=WHITE, anchor="rm")
 
         p = out / f"{i:02d}.png"
         im.save(p, optimize=True)
