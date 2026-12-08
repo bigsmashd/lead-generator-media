@@ -3,9 +3,9 @@
   "slidy": [
     {
       "nadpis": "Nářadí přes noc v dodávce: kryje ho vaše smlouva, nebo jen to v dílně?",
-      "foto": "foto-hook.jpg",
+      "foto": "foto-hook-ai.jpg",
       "foto_stred": [
-        0.45,
+        0.5,
         0.5
       ]
     },
@@ -36,12 +36,12 @@
   ],
   "poznamka": "Obecná informace, ne doporučení pro vaši konkrétní situaci.",
   "foto": [
-    "foto-hook.jpg",
+    "foto-hook-ai.jpg",
     "foto-2.jpg",
     "foto-3.jpg"
   ],
   "fotky_zdroj": [
-    "foto-hook.jpg: Unsplash photo-1730223322781-af3362d250f9 (https://images.unsplash.com/photo-1730223322781-af3362d250f9), Unsplash License – zdarma i komerčně, stažení 7. 12. 2026; SPZ zakryta",
+    "foto-hook-ai.jpg: Canva AI (Text to Image, Canva Free), media MAHdIYNIbJQ, vygenerováno 8. 12. 2026, stáhl obchodník; bez lidí, SPZ prázdná",
     "foto-2.jpg: Unsplash photo-1637640125496-31852f042a60 (https://images.unsplash.com/photo-1637640125496-31852f042a60), Unsplash License – zdarma i komerčně, stažení 7. 12. 2026",
     "foto-3.jpg: Unsplash photo-1585569695919-db237e7cc455 (https://images.unsplash.com/photo-1585569695919-db237e7cc455), Unsplash License – zdarma i komerčně, stažení 7. 12. 2026"
   ]
